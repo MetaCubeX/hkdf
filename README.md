@@ -1,4 +1,5 @@
 # HKDF
+[![Go Reference](https://pkg.go.dev/badge/github.com/metacubex/hkdf.svg)](https://pkg.go.dev/github.com/metacubex/hkdf)
 
 backport hkdf for go1.20+
 
