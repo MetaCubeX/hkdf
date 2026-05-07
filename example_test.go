@@ -9,6 +9,7 @@ import (
 	"crypto/rand"
 	"crypto/sha256"
 	"fmt"
+	"strconv"
 
 	"github.com/metacubex/hkdf"
 )
@@ -18,7 +19,7 @@ import (
 func Example_usage() {
 	// Underlying hash function for HMAC.
 	hash := sha256.New
-	keyLen := hash().Size()
+	keyLen := hash().Size() / 2
 
 	// Cryptographically secure master secret.
 	secret := []byte{0x00, 0x01, 0x02, 0x03} // i.e. NOT this.
@@ -36,7 +37,7 @@ func Example_usage() {
 	// Generate three 128-bit derived keys.
 	var keys [][]byte
 	for i := 0; i < 3; i++ {
-		key, err := hkdf.Key(hash, secret, salt, info, keyLen)
+		key, err := hkdf.Key(hash, secret, salt, info+strconv.Itoa(i), keyLen)
 		if err != nil {
 			panic(err)
 		}
