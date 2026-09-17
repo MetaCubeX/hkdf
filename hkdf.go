@@ -24,7 +24,9 @@ import (
 // Expand invocations and different context values. Most common scenarios,
 // including the generation of multiple keys, should use [Key] instead.
 func Extract[H hash.Hash](h func() H, secret, salt []byte) ([]byte, error) {
-	return hkdf.Extract(h, secret, salt), nil
+	var res []byte
+	withDataIndependentTiming(func() { res = hkdf.Extract(h, secret, salt) })
+	return res, nil
 }
 
 // Expand derives a key from the given hash, key, and optional context info,
@@ -39,7 +41,10 @@ func Expand[H hash.Hash](h func() H, pseudorandomKey []byte, info string, keyLen
 	if keyLength > limit {
 		return nil, errors.New("hkdf: requested key length too large")
 	}
-	return hkdf.Expand(h, pseudorandomKey, info, keyLength), nil
+
+	var res []byte
+	withDataIndependentTiming(func() { res = hkdf.Expand(h, pseudorandomKey, info, keyLength) })
+	return res, nil
 }
 
 // Key derives a key from the given hash, secret, salt and context info,
@@ -50,5 +55,8 @@ func Key[Hash hash.Hash](h func() Hash, secret, salt []byte, info string, keyLen
 	if keyLength > limit {
 		return nil, errors.New("hkdf: requested key length too large")
 	}
-	return hkdf.Key(h, secret, salt, info, keyLength), nil
+
+	var key []byte
+	withDataIndependentTiming(func() { key = hkdf.Key(h, secret, salt, info, keyLength) })
+	return key, nil
 }
