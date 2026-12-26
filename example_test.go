@@ -6,10 +6,11 @@ package hkdf_test
 
 import (
 	"bytes"
-	"crypto/hkdf"
 	"crypto/rand"
 	"crypto/sha256"
 	"fmt"
+
+	"github.com/metacubex/hkdf"
 )
 
 // Usage example that expands one master secret into three other
